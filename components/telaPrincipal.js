@@ -1,15 +1,39 @@
 import { StyleSheet, Text, View,TouchableOpacity } from 'react-native';
+import { useState, useEffect } from 'react';
+import { ref,get } from 'firebase/database';
+ import { auth,db } from '../config/config';
+
 
 
 const hoje = new Date();
 
 
 
-export default function telaPrincipal() {
+
+
+
+export default function TelaPrincipal() {
+  const [nome,setNome] = useState('')
+
+  useEffect(() =>{
+  const usuario = auth.currentUser;
+
+  if(usuario){
+    get(ref(db, 'usuarios/' + usuario.uid))
+    .then((resultado) =>{
+      if (resultado.exists()){
+        setNome(resultado.val().nome);
+      }
+    })
+    .catch((error) =>{
+      console.log('Erro ao buscar nome:', error);
+    });
+  }
+},[])
   return (
     <View style={style.container}>
       <Text style = {style.data}>{hoje.toLocaleDateString('pt-br',{weekday: 'long', day: 'numeric', month: 'long'})}</Text>
-      <Text style = {style.texto}> Olá, Murilo</Text>
+      <Text style = {style.texto}> Olá, {nome}</Text>
       <Text style = {style.texto}> Bem-vindo ao seu aplicativo de treino </Text>
       
     </View>

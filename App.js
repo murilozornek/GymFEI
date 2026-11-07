@@ -1,16 +1,78 @@
 
 import { StyleSheet, Text, View } from 'react-native';
-
-
 import {NavigationContainer} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import TelaPrincipal from './components/telaPrincipal';
 import Login from './components/login'
 import Cadastro from './components/cadastro'
+import Treinos from './components/treinos'
+import Perfil from './components/perfil'
+import Evolucao from './components/evolucao'
 
 
 const Stack =  createNativeStackNavigator();
+const Navegacao = createBottomTabNavigator();
+
+function MenuPrincipal(){
+  return(
+    <Navegacao.Navigator screenOptions={{headerShown: false}}>
+      <Navegacao.Screen 
+        name='Inicio' 
+        component={TelaPrincipal}
+        options={{tabBarIcon: ({color,size}) =>(
+          <MaterialCommunityIcons
+            name="home"
+            color={color}
+            size={size}
+          />
+        )}}
+      />
+
+      <Navegacao.Screen 
+        name='Treinos' 
+        component={Treinos}
+        options={{tabBarIcon: ({color,size}) =>(
+          <MaterialCommunityIcons
+            name="dumbbell"
+            color={color}
+            size={size}
+      
+          />
+      )}}
+      />
+
+
+      <Navegacao.Screen 
+        name='Evolução' 
+        component={Evolucao}
+        options={{tabBarIcon:({color,size}) =>(
+          <MaterialCommunityIcons
+            name="chart-line"
+            color={color}
+            size={size}
+          />
+        )}}
+        
+      />
+
+      <Navegacao.Screen 
+        name='Perfil'
+        component={Perfil}
+        options={{tabBarIcon: ({color,size}) =>(
+          <MaterialCommunityIcons
+            name="account"
+            color={color}
+            size={size}
+          />
+        )}}
+      />
+
+    </Navegacao.Navigator>
+  )
+}
 
 export default function App() {
   return (
@@ -32,15 +94,10 @@ export default function App() {
 
         <Stack.Screen 
         name = 'TelaPrincipal' 
-        component = {TelaPrincipal}
+        component = {MenuPrincipal}
         options={{ headerShown: false}}
         />
 
-
-
-
-
-        
 
       </Stack.Navigator>
     </NavigationContainer>

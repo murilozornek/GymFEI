@@ -6,7 +6,7 @@ import { ref,set } from 'firebase/database';
 import { auth,db } from '../config/config';
 
 
-export default function cadastro({navigation}) {
+export default function Cadastro({navigation}) {
 
     const [nome,setNome] = useState('');
     const [sobrenome,setSobrenome] = useState('');

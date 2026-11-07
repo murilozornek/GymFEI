@@ -6,7 +6,7 @@ import { auth } from '../config/config'
 
 
 
-export default function login({navigation}) {
+export default function Login({navigation}) {
 
     const [email,setEmail] = useState('');
     const [senha,setSenha] = useState('');
