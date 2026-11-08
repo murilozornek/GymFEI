@@ -11,6 +11,9 @@ import Cadastro from './components/cadastro'
 import Treinos from './components/treinos'
 import Perfil from './components/perfil'
 import Evolucao from './components/evolucao'
+import CriarTreino from './components/criarTreino'
+import SelecionarExercicios from './components/selecionarExercicios';
+import ConfigurarExercicios from './components/configurarExercicios';
 
 
 const Stack =  createNativeStackNavigator();
@@ -81,22 +84,43 @@ export default function App() {
       <Stack.Navigator>
 
         <Stack.Screen 
-        name = 'Login' 
-        component = {Login}
-        options={{ headerShown: false}}
+          name = 'Login' 
+          component = {Login}
+          options={{ headerShown: false}}
         />
 
         <Stack.Screen 
-        name = 'Cadastro' 
-        component = {Cadastro}
-        options = {{title: 'Cadastro'}}
+          name = 'Cadastro' 
+          component = {Cadastro}
+          options = {{title: 'Cadastro'}}
         />
 
         <Stack.Screen 
-        name = 'TelaPrincipal' 
-        component = {MenuPrincipal}
-        options={{ headerShown: false}}
+          name = 'TelaPrincipal' 
+          component = {MenuPrincipal}
+          options={{ headerShown: false, title:'Treinos'}}
         />
+
+        <Stack.Screen
+          name='CriarTreino'
+          component={CriarTreino}
+          options={{title: 'Criar Treino'}}
+        />
+
+        <Stack.Screen   
+          name='SelecionarExercicios'
+          component={SelecionarExercicios}
+          options={{ title: '', headerBackTitle: 'Voltar'}}
+        
+        />
+
+        <Stack.Screen
+          name='ConfigurarExercicios'
+          component={ConfigurarExercicios}
+          options={{ title: '', headerBackButtonDisplayMode: 'minimal'}}
+        
+        />
+        
 
 
       </Stack.Navigator>
