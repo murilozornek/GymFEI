@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { ref, push, set } from 'firebase/database';
 import { auth,db } from '../config/config';
 
-export default function ConfigurarExercicios({ route }){
+export default function ConfigurarExercicios({ route, navigation }){
     // recebe os dados da tela anterior
 
     const {nome, grupoMuscular, exercicios } = route.params;
@@ -90,6 +90,7 @@ export default function ConfigurarExercicios({ route }){
 
       .then(() =>{
         Alert.alert('Sucesso','Treino cadastrado com sucesso!');
+        navigation.popTo('TelaPrincipal');
       })
 
       .catch((error) => {

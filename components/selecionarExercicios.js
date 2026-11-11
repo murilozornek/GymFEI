@@ -28,7 +28,7 @@ export default function SelecionarExercicios({ route, navigation }){
             setSelecionados(selecionados.filter(id => id !== exercicio.id));
         }
         else{
-            //se naão estiver selecionado, adiciona o id do exercicio à lista
+            //se não estiver selecionado, adiciona o id do exercicio à lista
             setSelecionados([...selecionados, exercicio.id]); // ...selecionados mantem os exercicios selecionados anteriormente 
         }
     }

@@ -1,10 +1,51 @@
 import { StyleSheet, Text, View,TouchableOpacity, TextInput, ScrollView, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState, useEffect } from 'react';
+import { auth, db } from '../config/config';
+import { ref, onValue } from 'firebase/database';
 
 export default function Treinos({ navigation}){
     //armazena os treinos cadastrados
     const [treinos,setTreinos] = useState([])
+
+    useEffect(() => {
+
+        const usuario = auth.currentUser;
+
+        if(usuario == null){
+            setTreinos([]);
+            return;
+        }
+
+        // onde os treinos estão salvos
+        const referenciaTreinos = ref(db,'usuarios/' + usuario.uid + '/treinos');
+
+        //recebe os treinos salvos e acompanha as alterações
+
+        const cancelarLeitura = onValue(referenciaTreinos, (resultado) => {
+
+            if (resultado.exists()){
+                //converte o treino do firebase em lista 
+                const lista =  Object.entries(resultado.val()).map(([id,treino]) => ({
+                    //copia as informações do treino e adiciona o seu ID do Firebase
+                    ...treino,
+                    id: id
+
+                }));
+
+                setTreinos(lista)
+            } else{
+
+                setTreinos([])
+            }
+        },(error) =>{
+            console.log('Erro ao carregar treinos:', error);
+            Alert,alert('Erro','Não foi possível carregar os treinos.')
+
+        });
+        // encerra a leitura quando o componente é desmontado
+        return () => cancelarLeitura();
+    },[]);
 
     function criarTreino(){
        navigation.navigate('CriarTreino')
@@ -27,11 +68,25 @@ export default function Treinos({ navigation}){
         else{
             return(
                 <ScrollView style={style.listaTreino}>
-                    {treinos.map((treino,index) =>(
-                        <View key={index} style={style.cardTreino}>
-                            <Text style={style.nomeTreino}>
-                                {treino.nome}
-                            </Text>
+                    {treinos.map((treino) =>(
+                        <View key={treino.id} style={style.cardTreino}>
+
+                            <MaterialCommunityIcons 
+                                name = "dumbbell"
+                                size={28}
+                                color="#4266F5"
+                            />
+                            <View style={style.informacoesTreino}>
+                                <Text style={style.nomeTreino}>
+                                    {treino.nome}
+                                </Text>
+
+                                <Text style={style.grupoTreino}>
+                                    {treino.grupoMuscular}
+                                </Text>
+
+                            </View>
+                            
 
                         </View>
                     ))}
@@ -63,8 +118,10 @@ const style = StyleSheet.create({
     descricao: {fontSize: 15, textAlign: 'center', marginTop: 10},
     listaTreino: {flex: 1, marginTop: 20},
     cardTreino: {flexDirection:'row', alignItems:'center', backgroundColor:'#F5F5F5', padding: 20, borderRadius: 10, marginBottom: 10},
-    nomeTreino: {fontSize: 18, fontWeight:'bold', marginLeft: 15, color:'#333333'},
+    nomeTreino: {fontSize: 18, fontWeight:'bold', color:'#333333'},
     botao: {flexDirection:'row', backgroundColor:'#4266F5', padding: 15, borderRadius: 10, alignItems:'center', justifyContent:'center', marginBottom: 20},
-    textoBotao: {fontSize: 15, fontWeight: 'bold', marginLeft: 8, color:'#F5F5F5'}
+    textoBotao: {fontSize: 15, fontWeight: 'bold', marginLeft: 8, color:'#F5F5F5'},
+    informacoesTreino: {marginLeft: 15},
+    grupoTreino: {fontSize: 15, color: '#777777', marginTop: 5}
 
 })
