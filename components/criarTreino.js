@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View,TouchableOpacity, TextInput, ScrollView, Alert } from 'react-native';
+import { StyleSheet, Text, View,TouchableOpacity, TextInput,  Alert } from 'react-native';
 import { useState, useEffect } from 'react';
 
 export default function CriarTreino({navigation}){

@@ -14,6 +14,8 @@ import Evolucao from './components/evolucao'
 import CriarTreino from './components/criarTreino'
 import SelecionarExercicios from './components/selecionarExercicios';
 import ConfigurarExercicios from './components/configurarExercicios';
+import DetalhesTreino from './components/detalhesTreino';
+
 
 
 const Stack =  createNativeStackNavigator();
@@ -119,6 +121,12 @@ export default function App() {
           component={ConfigurarExercicios}
           options={{ title: '', headerBackButtonDisplayMode: 'minimal'}}
         
+        />
+
+        <Stack.Screen
+          name='DetalhesTreino'
+          component={DetalhesTreino}
+          options={{title: '', headerBackButtonDisplayMode: 'minimal'}}
         />
         
 

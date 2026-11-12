@@ -1,0 +1,214 @@
+import { StyleSheet, Text, View,TouchableOpacity, ScrollView, Vibration, Alert } from 'react-native';
+import { useState, useEffect } from 'react';
+
+
+export default function DetalhesTreino({ route, navigation }){
+    // recebe o treino selecionado da tela de treinos
+    const  { treino } = route.params;
+
+    const [treinoIniciado, setTreinoIniciado] = useState(false);
+
+    const [exercicioAberto, setExercicioAberto] = useState({});
+
+    const [exercicioConcluido, setExercicioConcluido] = useState({});
+
+    const [tempoDescanso, setTempoDescanso] = useState(60);
+
+    const [descansoAtivo, setDescansoAtivo] = useState(false);
+
+
+    useEffect(()=> {
+        if(descansoAtivo === true){
+            const intervalo = setInterval(() =>{
+                setTempoDescanso((tempo) =>{
+
+                    if (tempo <= 1){
+                        return 0;
+                    } else{
+                        return tempo - 1;
+                    }
+                })
+            }, 1000);
+
+            return () => clearInterval(intervalo);
+        }
+    }, [descansoAtivo]);
+
+    useEffect(() => {
+
+        if (descansoAtivo === true && tempoDescanso === 0){
+            setDescansoAtivo(false);
+            vibrarCelular();
+           
+            setTimeout(() =>{
+                Alert.alert( 'Descanso finalizado', 'Pode começar a próxima série.')
+
+            }, 5000);
+           
+        }
+
+    }, [tempoDescanso,descansoAtivo])
+
+    function abrirExercicio(index){
+
+        // mantem os estados anteriores e altera apenas o exercicio selecionado 
+        setExercicioAberto({
+            //copia os estados anteriores dos exercicios
+            ...exercicioAberto,
+
+            //inverte o estado: se estiver fechado, abre ; se estiver aberto, fecha
+            [index]: !exercicioAberto[index]
+
+        });
+
+    }
+
+    function marcarExercicio(index){
+
+        setExercicioConcluido({
+            ...exercicioConcluido,
+
+            [index]: !exercicioConcluido[index]
+        });
+    }
+
+    function mostrarDetalhes(exercicio, index){
+
+        if (exercicioAberto[index] === true){
+            return(
+                <View style={style.detalhesExercicio}>
+                    <Text>Séries: {exercicio.series}</Text>
+                    <Text>Repetições: {exercicio.repeticoes}</Text>
+                    <Text>Carga: {exercicio.carga} kg</Text>
+              
+
+                </View>
+            );
+        }else{
+            return null;
+        }
+
+    }
+
+    function mostrarCheckbox(index){
+        if (treinoIniciado === true){
+            return (
+                <TouchableOpacity style={style.botaoCheckbox} onPress={() => marcarExercicio(index)}>
+                    <Text style={style.textoCheckbox}> {exercicioConcluido[index] ? '☑' : '☐'}</Text>
+                </TouchableOpacity>
+            ) 
+        } else{
+            return null;
+        }
+    }
+
+    function iniciarTreino(){
+       setTreinoIniciado(true);
+    }
+    function finalizarTreino(){
+        Alert.alert('Treino Finalizado', 'Você concluiu seu treino');
+    }
+    function iniciarDescanso(){
+        setTempoDescanso(5);
+        setDescansoAtivo(true);
+    }
+
+    function mostrarBotaoTreino(){
+        if( treinoIniciado === false){
+            return(
+                <TouchableOpacity style={style.botao} onPress={iniciarTreino}>
+                    <Text style={style.textoBotao}>Iniciar Treino</Text>
+                </TouchableOpacity>
+            )
+           
+        }else{
+            return (
+                <TouchableOpacity style={style.botao} onPress={finalizarTreino}>
+                    <Text style={style.textoBotao}>Finalizar Treino</Text>
+                </TouchableOpacity>
+
+            )
+        }
+    }
+    function vibrarCelular(){
+        //vibrar por 5 segundo
+        const padrao = [0,500,500,500,500,500,500,500,500,500];
+
+        Vibration.vibrate(padrao, false);
+    }
+    return (
+
+        <ScrollView style={style.container}>
+
+            <Text style={style.titulo}>{treino.nome}</Text>
+
+            <Text style={style.grupoMuscular}>{treino.grupoMuscular}</Text>
+
+            <Text style={style.subtitulo}>Exercícios:</Text>
+
+            {/* Mostrar os exericios cadastrados no treino */}
+            {treino.exercicios && Object.values(treino.exercicios).map((exercicio, index) => (
+
+                <View key={index} style={style.cardExercicio}>
+
+                    <View style={style.linhaExercicio}>
+                        <TouchableOpacity style={style.cabecalhoExercicio} onPress={() => abrirExercicio(index)}>
+                            <Text style={style.nomeExercicio}>{exercicio.nome}</Text>
+
+                            <Text>{exercicioAberto[index] ? '▲' : '▼'}</Text>
+
+                        </TouchableOpacity> 
+
+                 
+                        {mostrarCheckbox(index)}
+
+                    </View>
+
+                    {mostrarDetalhes(exercicio,index)}
+                  
+                </View>
+
+            ))}
+
+            {treinoIniciado && (
+                <View style={style.areaDescanso}>
+
+                    <Text style={style.tempoDescanso}> {tempoDescanso} segundos</Text>
+
+                    <TouchableOpacity style={style.botaoDescanso} onPress={iniciarDescanso}>
+
+                        <Text style={style.textoBotao}>Iniciar Descanso</Text>
+
+                    </TouchableOpacity>
+                </View>
+            )}
+
+            {mostrarBotaoTreino()}
+
+   
+
+        </ScrollView>
+
+    )
+}
+
+const style = StyleSheet.create({
+    container: {flex: 1 , padding: 20, backgroundColor: '#FFFFFF'},
+    titulo: {fontSize: 25, fontWeight: 'bold', marginBottom: 5},
+    grupoMuscular: {fontSize: 15, color: '#777777', marginBottom: 25},
+    subtitulo: {fontSize: 20, fontWeight: 'bold', marginBottom: 15},
+    cardExercicio: {backgroundColor: '#f3f4f6', padding: 15, borderRadius: 12, marginBottom: 12, overflow: 'hidden'},
+    nomeExercicio: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
+    cabecalhoExercicio: {flex: 1,padding: 15, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
+    detalhesExercicio: {padding: 15, backgroundColor: '#E5E7EB'},
+    botao: {backgroundColor: '#4266F5', padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 20, marginBottom: 30},
+    textoBotao: {color: '#FFFFFF', fontSize: 15, fontWeight: 'bold'},
+    linhaExercicio: {flexDirection: 'row', alignItems: 'center'},
+    botaoCheckbox: {padding: 12},
+    textoCheckbox: {fontSize: 25, color: '#4266F5'},
+    areaDescanso: {alignItems: 'center', marginTop: 15, marginBottom: 15},
+    tempoDescanso: {fontSize: 20, fontWeight: 'bold', marginBottom: 15},
+    botaoDescanso: {backgroundColor: '#4266F5', padding: 15, borderRadius: 10, alignItems: 'center', width: '60%'}
+
+    
+})

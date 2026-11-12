@@ -47,8 +47,15 @@ export default function Treinos({ navigation}){
         return () => cancelarLeitura();
     },[]);
 
+
     function criarTreino(){
        navigation.navigate('CriarTreino')
+    }
+
+    
+    function abrirDetelhes(treino){
+        navigation.navigate('DetalhesTreino', {treino: treino})
+        
     }
     //função para verificar se existe treinos cadastrados
     function mostrarTreinos(){
@@ -69,7 +76,7 @@ export default function Treinos({ navigation}){
             return(
                 <ScrollView style={style.listaTreino}>
                     {treinos.map((treino) =>(
-                        <View key={treino.id} style={style.cardTreino}>
+                        <TouchableOpacity key={treino.id} style={style.cardTreino} onPress={() => abrirDetelhes(treino)}>
 
                             <MaterialCommunityIcons 
                                 name = "dumbbell"
@@ -88,7 +95,7 @@ export default function Treinos({ navigation}){
                             </View>
                             
 
-                        </View>
+                        </TouchableOpacity>
                     ))}
                 </ScrollView>
             )
