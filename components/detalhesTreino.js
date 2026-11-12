@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View,TouchableOpacity, ScrollView, Vibration, Alert } from 'react-native';
+import { StyleSheet, Text, View,TouchableOpacity, ScrollView, Vibration, Alert, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 
 
@@ -15,6 +15,24 @@ export default function DetalhesTreino({ route, navigation }){
     const [tempoDescanso, setTempoDescanso] = useState(60);
 
     const [descansoAtivo, setDescansoAtivo] = useState(false);
+
+
+    const gifsExercicios = {
+        1: require('../assets/gifs/supino-reto.gif'),
+        2: require('../assets/gifs/supino-inclinado.gif'),
+        3: require('../assets/gifs/crucifixo maquina.gif'),
+        4: require('../assets/gifs/puxada-frontal.gif'),
+        5: require('../assets/gifs/remada-baixa.gif'),
+        6: require('../assets/gifs/rosca-direta.gif'),
+        7: require('../assets/gifs/rosca-martelo.gif'),
+        8: require('../assets/gifs/triceps-testa.gif'),
+        9: require('../assets/gifs/triceps-frances.gif'),
+        10: require('../assets/gifs/elevacao-lateral.gif'),
+        11: require('../assets/gifs/leg-press.gif'),
+        12: require('../assets/gifs/cadeira-extensora.gif'),
+
+
+    }
 
 
     useEffect(()=> {
@@ -77,12 +95,43 @@ export default function DetalhesTreino({ route, navigation }){
         if (exercicioAberto[index] === true){
             return(
                 <View style={style.detalhesExercicio}>
-                    <Text>Séries: {exercicio.series}</Text>
-                    <Text>Repetições: {exercicio.repeticoes}</Text>
-                    <Text>Carga: {exercicio.carga} kg</Text>
+                
+                    {/* mostrar os gifs*/}
+                    {gifsExercicios[exercicio.id] && (
+                        <Image
+                            source={gifsExercicios[exercicio.id]}
+                            style={style.gifExercicio}
+                            resizeMode='contain'
+                        />
+                    )}
+
+                    <View style={style.informacoesExercicio}>
+                        <View style={style.colunaInformacao}> 
+                            <Text>Séries</Text>
+                            <Text style={style.valorInformacao}>{exercicio.series}</Text>
+
+                        </View>
+                         <View style={style.colunaInformacao}> 
+                            <Text>Repetições</Text>
+                            <Text style={style.valorInformacao}>{exercicio.repeticoes}</Text>
+
+                        </View>
+                         <View style={style.colunaInformacao}> 
+                            <Text>Carga</Text>
+                            <Text style={style.valorInformacao}>{exercicio.carga}</Text>
+
+                        </View>
+                       
               
 
+                    </View>
+                    
+
                 </View>
+
+                
+
+              
             );
         }else{
             return null;
@@ -109,7 +158,7 @@ export default function DetalhesTreino({ route, navigation }){
         Alert.alert('Treino Finalizado', 'Você concluiu seu treino');
     }
     function iniciarDescanso(){
-        setTempoDescanso(5);
+        setTempoDescanso(60);
         setDescansoAtivo(true);
     }
 
@@ -197,8 +246,8 @@ const style = StyleSheet.create({
     titulo: {fontSize: 25, fontWeight: 'bold', marginBottom: 5},
     grupoMuscular: {fontSize: 15, color: '#777777', marginBottom: 25},
     subtitulo: {fontSize: 20, fontWeight: 'bold', marginBottom: 15},
-    cardExercicio: {backgroundColor: '#f3f4f6', padding: 15, borderRadius: 12, marginBottom: 12, overflow: 'hidden'},
-    nomeExercicio: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
+    cardExercicio: {backgroundColor: '#f3f4f6', borderRadius: 12, marginBottom: 12, overflow: 'hidden'},
+    nomeExercicio: {fontSize: 18, fontWeight: 'bold', fkex: 1 },
     cabecalhoExercicio: {flex: 1,padding: 15, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
     detalhesExercicio: {padding: 15, backgroundColor: '#E5E7EB'},
     botao: {backgroundColor: '#4266F5', padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 20, marginBottom: 30},
@@ -208,7 +257,14 @@ const style = StyleSheet.create({
     textoCheckbox: {fontSize: 25, color: '#4266F5'},
     areaDescanso: {alignItems: 'center', marginTop: 15, marginBottom: 15},
     tempoDescanso: {fontSize: 20, fontWeight: 'bold', marginBottom: 15},
-    botaoDescanso: {backgroundColor: '#4266F5', padding: 15, borderRadius: 10, alignItems: 'center', width: '60%'}
+    botaoDescanso: {backgroundColor: '#4266F5', padding: 15, borderRadius: 10, alignItems: 'center', width: '60%'},
+    gifExercicio: {marginBottom: 15, width: '100%', height: 160},
+    conteudoExercicio: {flexDirection: 'row', alignItems: 'center'},
+    informacoesExercicio: {flexDirection: 'row', justifyContent: 'space-between', width: '100%'},
+    colunaInformacao: {flex: 1, alignItems: 'center'},
+    valorInformacao: {fontSize: 15, fontWeight: 'bold', marginTop: 5}
+
+
 
     
 })

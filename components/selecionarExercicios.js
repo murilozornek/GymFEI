@@ -17,6 +17,8 @@ export default function SelecionarExercicios({ route, navigation }){
         { id: 8, nome: 'Tríceps testa', grupo: 'Tríceps'},
         { id: 9, nome: 'Tríceps francês', grupo: 'Tríceps'},
         { id: 10, nome: 'Elevação lateral', grupo: 'Ombro'},
+        { id: 11, nome: 'Leg Press', grupo: 'Perna'},
+        { id: 12, nome: 'Cadeira Extensora', grupo: 'Perna'}
     ];
 
     const [selecionados,setSelecionados] = useState([]);
