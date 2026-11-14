@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View,TouchableOpacity, ScrollView, Vibration, Alert, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import { auth,db } from '../config/config';
-import { ref, push, set } from 'firebase/database';
+import { ref, push, set, remove} from 'firebase/database';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 
 export default function DetalhesTreino({ route, navigation }){
@@ -17,6 +18,8 @@ export default function DetalhesTreino({ route, navigation }){
     const [tempoDescanso, setTempoDescanso] = useState(60);
 
     const [descansoAtivo, setDescansoAtivo] = useState(false);
+
+    const [menuAberto, setMenuAberto] = useState(false);
 
 
     const gifsExercicios = {
@@ -238,13 +241,89 @@ export default function DetalhesTreino({ route, navigation }){
         })
 
     }
+
+    function abrirMenu(){
+        setMenuAberto(!menuAberto);
+    }
+
+    function mostrarMenu(){
+
+        if (menuAberto === true){
+            return(
+                <View style={style.menuOpcoes}>
+
+                    <TouchableOpacity style={style.opcaoMenu} onPress={editarTreino}>
+                        <Text>Editar Ficha</Text>
+                    </TouchableOpacity>
+
+                    {/*
+                    <TouchableOpacity style={style.opcaoMenu} onPress={excluirTreino}>
+                        <Text style={style.textoExcluir}>Excluir Ficha</Text>
+                    </TouchableOpacity>
+
+                    */ }
+                </View>
+            );
+        } else {
+            return null;
+        }
+    }
+
+   // function editarTreino(){
+        // Navega para a tela de CriarTreino e envia os dados da ficha selecionada
+       // navigation.navigate('CriarTreino', {treinoEditar: treino}) //treinoEditar é o nome do parametro 
+
+    //}
+    function excluirTreino(){
+        
+        Alert.alert('Excluir o treino','Tem certeza que deseja excluir este treino ?', [{text: 'Cancelar'}, {text: 'Excluir', onPress: () => {
+            const usuario = auth.currentUser;
+
+            if (usuario == null){
+                Alert.alert('Erro', 'Usuário não autentificado');
+                return;
+            } 
+
+            //localiza a ficha selecionada no firebase
+            const referenciaTreino = ref(db, 'usuarios/' + usuario.uid + '/treinos/' + treino.id);
+
+            remove(referenciaTreino)
+                .then(() => {
+                    // muda para a tela de treinos
+                    navigation.popTo('TelaPrincipal', {screen: 'Treinos'});
+                })
+                .catch((error) => {
+                    console.log('Erro ao excluir o treino:', error);
+                    Alert.alert('Erro', 'Não foi possível excluir o treino');
+                })
+        }}])
+    }
+
     return (
 
         <ScrollView style={style.container}>
 
-            <Text style={style.titulo}>{treino.nome}</Text>
+            <View style={style.cabecalhoTreino}>
+                <View >
+                    <Text style={style.titulo}>{treino.nome}</Text>
 
-            <Text style={style.grupoMuscular}>{treino.grupoMuscular}</Text>
+                     <Text style={style.grupoMuscular}>{treino.grupoMuscular}</Text>
+
+                </View> 
+
+                <TouchableOpacity onPress={abrirMenu} disabled={treinoIniciado}>
+                    <MaterialCommunityIcons 
+                        name="dots-vertical"
+                        size={28}
+                        color="#333333"
+                        
+                    />
+
+                </TouchableOpacity>
+
+            </View>
+
+            {mostrarMenu()}
 
             <Text style={style.subtitulo}>Exercícios:</Text>
 
@@ -315,7 +394,15 @@ const style = StyleSheet.create({
     conteudoExercicio: {flexDirection: 'row', alignItems: 'center'},
     informacoesExercicio: {flexDirection: 'row', justifyContent: 'space-between', width: '100%'},
     colunaInformacao: {flex: 1, alignItems: 'center'},
-    valorInformacao: {fontSize: 15, fontWeight: 'bold', marginTop: 5}
+    valorInformacao: {fontSize: 15, fontWeight: 'bold', marginTop: 5},
+    cabecalhoTreino: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5},
+    opcaoMenu: {backgroundColor:'#f3f4f6', borderRadius: 10,alignItems: 'center', paddingVertical: 18, width: '45%'},
+    menuOpcoes: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15},
+    textoExcluir: {color: '#dc2626', fontWeight: 'bold'}
+
+
+
+
 
 
 
