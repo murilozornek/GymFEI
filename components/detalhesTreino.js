@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View,TouchableOpacity, ScrollView, Vibration, Alert, Image } from 'react-native';
 import { useState, useEffect } from 'react';
+import { auth,db } from '../config/config';
+import { ref, push, set } from 'firebase/database';
 
 
 export default function DetalhesTreino({ route, navigation }){
@@ -184,6 +186,57 @@ export default function DetalhesTreino({ route, navigation }){
         const padrao = [0,500,500,500,500,500,500,500,500,500];
 
         Vibration.vibrate(padrao, false);
+    }
+
+    function finalizarTreino(){
+
+        const usuario = auth.currentUser;
+        
+        if (usuario == null){
+        Alert.alert('Erro', 'Usuário não autentificado');
+        return;
+        } 
+
+        // verifica todos os exercicios já concluidos
+        const exercicios = Object.values((treino.exercicios))
+
+        for (let i = 0 ; i<exercicios.length; i++){
+            if (exercicioConcluido[i] !== true){
+                Alert.alert('Atenção','Finalize todos os exercícios antes de finalizar.');
+                return;
+            }
+        }
+
+        //local onde será salvo o historico do usuario
+        const referenciaHistorico = ref(db, 'usuarios/' + usuario.uid + '/historico');
+
+        //cria um identificador unico para cada treino
+        const  novoHistorico = push(referenciaHistorico);
+
+        //salva as informações do treino concluido 
+        set(novoHistorico,{
+            treinoId: treino.id,
+            nome: treino.nome,
+            grupoMuscular: treino.grupoMuscular,
+            data: new Date().toLocaleString('pt-br'),
+            exercicios: exercicios
+        })
+        .then(() =>{
+            
+            setTreinoIniciado(false);
+            setExercicioConcluido({});
+            setTempoDescanso(60);
+            setDescansoAtivo(false);   
+            Alert.alert('Sucesso','Treino finalizado e salvo no histórico.');
+            navigation.popTo('TelaPrincipal',{ screen: 'Treinos'});
+        
+        })
+        .catch((error) => {
+            console.log('Erro ao finalizar treino:', error);
+            Alert.alert('Erro','Não foi possível salvar o histórico.');
+
+        })
+
     }
     return (
 
