@@ -53,7 +53,7 @@ export default function Cadastro({navigation}) {
     }
     return (
     <View style={style.container}>
-        <Text style = {style.titulo}>  GymProgress</Text>
+        <Text style = {style.titulo}>  GymFEI</Text>
         <Text style = {style.subtitulo}> Cadastrar </Text>
      
 

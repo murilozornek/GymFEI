@@ -45,7 +45,7 @@ export default function Login({navigation}) {
     }
     return (
         <View style={style.container}>
-            <Text style = {style.titulo}>  GymProgress</Text>
+            <Text style = {style.titulo}>  GymFEI</Text>
             <Text style = {style.subtitulo}> Bem-vindo ao seu aplicativo de treino</Text>
      
             <Text style = {style.label}> Email:</Text>

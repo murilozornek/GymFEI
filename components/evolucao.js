@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View,TouchableOpacity, Alert , ScrollView} from 'react-native';
+import { StyleSheet, Text, View, Alert , ScrollView} from 'react-native';
 import { useState, useEffect } from 'react';
 import { ref, onValue} from 'firebase/database';
 import { auth, db} from '../config/config';
