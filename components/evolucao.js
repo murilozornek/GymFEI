@@ -48,7 +48,7 @@ export default function Evolucao(){
         return()=> cancelarLeitura();
 
 
-    })
+    },[])
     return(
         <ScrollView style ={style.container}>
             <Text style={style.titulo}> Minha evolução</Text>
