@@ -1,4 +1,4 @@
-# GYMFEI
+# GymFEI
 
 ## 1. Visão Geral e Requisitos
 
