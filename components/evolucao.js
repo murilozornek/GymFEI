@@ -69,6 +69,8 @@ export default function Evolucao(){
 
                         <Text style={style.nomeTreino}>{treino.nome}</Text>
 
+                        <Text>{treino.grupoMuscular}</Text>
+
                         <Text style={style.dataTreino}>{treino.data}</Text>
 
 
@@ -87,6 +89,6 @@ const style = StyleSheet.create({
     subtitulo: {fontSize: 20, fontWeight: 'bold', marginBottom: 15},
     cardTreino: {backgroundColor: '#f3f4f6', padding: 15, borderRadius: 10, marginBottom: 12},
     nomeTreino: {fontSize: 18, fontWeight: 'bold', marginBottom: 5},
-    dataTreino: {fontSize: 15, color:'#777777'},
+    dataTreino: {fontSize: 15, color:'#777777', marginTop: 5},
     mensagem:{fontSize: 15, color: '#777777', textAlign: 'center', marginTop: 20}
 })
