@@ -82,5 +82,106 @@ Nesta seção, são apresentadas algumas telas do GymFEI e p funcionamento de su
 ### Tela Inicial
 Apresenta um resumo das atividades do usuário, incluindo a quantidade de treinos cadastrados e realizados, o próximo treino e o último treino realizado
 
+<p align='center'>
+  <img src ='screenshots/telaInicial.jpg' width='300' alt ='Tela inicial'>
+</p>
+
+### Meus Treinos
+Permite visualizar as fichas de treino cadastradas e acessar a opção de criar novos treinos.
+
+<p align='center'>
+  <img src ='screenshots/meusTreinos.jpg' width='300' alt ='Meus Treinos'>
+</p>
+
+### Detalhes do Treino
+Apresenta os exercícios da ficha selecionada, incluindo GIFs demonstrativos, séries, repetições e cargas configuradas.
+
+<p align='center'>
+  <img src ='screenshots/detalhesTreino.jpg' width='300' alt ='Detalhes do Treino'>
+</p>
+
+### Execução do Treino
+Permite marcar os exercícios concluídos e utilizar o cronômetro de descanso de 60 segundos, com aviso por vibração ao finalizar a contagem.
+
+<p align='center'>
+  <img src ='screenshots/execucaoTreino.jpg' width='300' alt ='Execução do Treino'>
+</p>
+
+### Minha Evolução
+Exibe a quantidade de treinos realizados e o histórico das atividades concluídas, com suas respectivas datas.
+
+<p align='center'>
+  <img src ='screenshots/evolucao.jpg' width='300' alt ='Minha evolução'>
+</p>
+
+### Vídeo de Demonstração
+O vídeo apresenta o funcionamento do GymFEI, incluindo o cadastro e login, a criação de fichas de treinos, a configuração dos exercícios, a execução dos treinos e o registro no histórico.
+
+[Assistir ao vídeo de demonstração](https://drive.google.com/file/d/1yMBZr9ife7BKrgFE1UhAE4-WlS0ynFve/view?usp=sharing)
+
+## 5. Instalação e Execução
+
+### Pré-requisitos
+Para executar o aplicativo, é necessário:
+- Node.js instalado no computador.
+- Aplicativo Expo Go instalado no dispositivo móvel.
+
+### Passos para Execução
+
+**1. Clone o repositório:**
+
+```bash
+git clone https://github.com/murilozornek/GymFEI.git
+```
+
+**2. Entre na pasta do projeto:**
+
+```bash
+cd GymFEI
+```
+
+**3. Instale as dependências:**
+
+```bash
+npm install
+```
+
+**4. Inicie o projeto:**
+
+```bash
+npx expo start
+```
+
+Caso seja necessário utilizar uma conexão por túnel:
+
+```bash
+npx expo start --tunnel
+```
+
+**5. Execute o aplicativo:**
+
+Abre o Expo Go no celular e utilize o QR Code apresentado no terminal para acessar o aplicativo.
+
+## 6. Aprendizados e Próximos Passos
+
+### Aprendizados
+O desenvolvimento do GymFEI permitiu colocar em prática conhecimentos de React Native, JavaScript e desenvolvimento de aplicativos móveis.
+
+Durante a implementação, foi possível aprofundar o entendimento sobre a navegação entre telas, gerenciamento de estados, componentes, estilização de interfaces e integração com o Firebase.
+
+Outro aprendizado importante foi o uso de recurso nativos do dispositivo, como a vibração, para melhorar a experiência do usuário.
+
+Além disso, o projeto contribuiu para o desenvolvimento de habilidades relacionadas à organização do código, identificação e correção de erros, além da utilização do Git e GitHub para controle de versões.
+
+### Próximos Passos
+Como possiblidade de melhorias futuras, destacam-se:
+- Ampliar o catálogo de exercícios disponíveis.
+- Adicionar gráficos para acompanhar a evolução do usuário.
+- Desenvolver novas funcionalidades para personalização dos treinos.
+
+
+
+
+
 
 
