@@ -3,7 +3,7 @@
 ## 1. Visão Geral e Requisitos
 
 ### Visão Geral:
-O GYMFEI é um aplicativo mobile desenvolvido como projeto acadêmico da disciplina de Desenvolvimento de Aplicativos Móveis, do Centro Universitário FEI.
+O GymFEI é um aplicativo mobile desenvolvido como projeto acadêmico da disciplina de Desenvolvimento de Aplicativos Móveis, do Centro Universitário FEI.
 
 O aplicativo tem como finalidade auxiliar os usuários na organização e no acompanhamento de seus treinos de academia, permitindo criar treinos personalizados, visualizar exercícios e registrar os treinos realizados.
 
@@ -48,11 +48,11 @@ Após realizar o login, o usuário acessa uma tela que apresenta o seu nome, a q
 O próximo treino é definido automaticamente com base nos treinos cadastrados e no histórico de atividades.
 
 ### Gerenciamento de Treinos
-O usuário pode criar fichas de treinos, informando um nome e um grupo muscular.
+O usuário pode criar fichas de treino, informando um nome e um grupo muscular.
 
 Durante a criação, é possível selecionar vários exercícios e configurar a quantidade de séries, repetições e carga de cada um.
 
-As fichas ficam armazenadas no Firebase RealTime Database e podem ser consultadas ou excluídas posteriormente.
+As fichas ficam armazenadas no Firebase Realtime Database e podem ser consultadas ou excluídas posteriormente.
 
 ### Visualização dos Exercícios
 Ao acessar uma ficha, o usuário pode visualizar os exercícios cadastrados e consultar as suas configurações.
@@ -80,7 +80,7 @@ Também permite encerrar a sessão por meio da opção de logout.
 Nesta seção, são apresentadas algumas telas do GymFEI e o funcionamento de suas principais funcionalidades.
 
 ### Tela Inicial
-Apresenta um resumo das atividades do usuário, incluindo a quantidade de treinos cadastrados e realizados, o próximo treino e o último treino realizado
+Apresenta um resumo das atividades do usuário, incluindo a quantidade de treinos cadastrados e realizados, o próximo treino e o último treino realizado.
 
 <p align='center'>
   <img src ='screenshots/telaInicial.jpeg' width='300' alt ='Tela inicial'>
@@ -115,7 +115,7 @@ Exibe a quantidade de treinos realizados e o histórico das atividades concluíd
 </p>
 
 ### Vídeo de Demonstração
-O vídeo apresenta o funcionamento do GymFEI, incluindo o cadastro e login, a criação de fichas de treinos, a configuração dos exercícios, a execução dos treinos e o registro no histórico.
+O vídeo apresenta o funcionamento do GymFEI, incluindo o cadastro e login, a criação de fichas de treino, a configuração dos exercícios, a execução dos treinos e o registro no histórico.
 
 [Assistir ao vídeo de demonstração](https://drive.google.com/file/d/1yMBZr9ife7BKrgFE1UhAE4-WlS0ynFve/view?usp=sharing)
 
@@ -174,7 +174,7 @@ Outro aprendizado importante foi o uso de recursos nativos do dispositivo, como 
 Além disso, o projeto contribuiu para o desenvolvimento de habilidades relacionadas à organização do código, identificação e correção de erros, além da utilização do Git e GitHub para controle de versões.
 
 ### Próximos Passos
-Como possiblidades de melhorias futuras, destacam-se:
+Como possibilidades de melhorias futuras, destacam-se:
 - Ampliar o catálogo de exercícios disponíveis.
 - Adicionar gráficos para acompanhar a evolução do usuário.
 - Desenvolver novas funcionalidades para personalização dos treinos.
