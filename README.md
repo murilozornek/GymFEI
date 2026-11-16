@@ -83,7 +83,7 @@ Nesta seção, são apresentadas algumas telas do GymFEI e p funcionamento de su
 Apresenta um resumo das atividades do usuário, incluindo a quantidade de treinos cadastrados e realizados, o próximo treino e o último treino realizado
 
 <p align='center'>
-  <img src ='screenshots/telaInicial.jpg' width='300' alt ='Tela inicial'>
+  <img src ='screenshots/telaInicial.jpeg' width='300' alt ='Tela inicial'>
 </p>
 
 ### Meus Treinos
@@ -111,7 +111,7 @@ Permite marcar os exercícios concluídos e utilizar o cronômetro de descanso d
 Exibe a quantidade de treinos realizados e o histórico das atividades concluídas, com suas respectivas datas.
 
 <p align='center'>
-  <img src ='screenshots/evolucao.jpg' width='300' alt ='Minha evolução'>
+  <img src ='screenshots/evolucao.jpeg' width='300' alt ='Minha evolução'>
 </p>
 
 ### Vídeo de Demonstração
