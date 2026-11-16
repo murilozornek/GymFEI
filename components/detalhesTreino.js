@@ -252,16 +252,12 @@ export default function DetalhesTreino({ route, navigation }){
             return(
                 <View style={style.menuOpcoes}>
 
-                    <TouchableOpacity style={style.opcaoMenu} onPress={editarTreino}>
-                        <Text>Editar Ficha</Text>
-                    </TouchableOpacity>
-
-                    {/*
+                    
                     <TouchableOpacity style={style.opcaoMenu} onPress={excluirTreino}>
                         <Text style={style.textoExcluir}>Excluir Ficha</Text>
                     </TouchableOpacity>
 
-                    */ }
+                    
                 </View>
             );
         } else {
@@ -269,14 +265,9 @@ export default function DetalhesTreino({ route, navigation }){
         }
     }
 
-   // function editarTreino(){
-        // Navega para a tela de CriarTreino e envia os dados da ficha selecionada
-       // navigation.navigate('CriarTreino', {treinoEditar: treino}) //treinoEditar é o nome do parametro 
-
-    //}
     function excluirTreino(){
         
-        Alert.alert('Excluir o treino','Tem certeza que deseja excluir este treino ?', [{text: 'Cancelar'}, {text: 'Excluir', onPress: () => {
+        Alert.alert('Excluir o treino','Tem certeza que deseja excluir este treino ?', [ {text: 'Excluir', onPress: () => {
             const usuario = auth.currentUser;
 
             if (usuario == null){
@@ -296,7 +287,7 @@ export default function DetalhesTreino({ route, navigation }){
                     console.log('Erro ao excluir o treino:', error);
                     Alert.alert('Erro', 'Não foi possível excluir o treino');
                 })
-        }}])
+        }}, {text: 'Cancelar'}])
     }
 
     return (

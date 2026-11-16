@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View,TouchableOpacity, TextInput } from 'react-native';
+import { StyleSheet, Text, View,TouchableOpacity, TextInput, ScrollView} from 'react-native';
 import { useState } from 'react';
 import { Alert} from 'react-native';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
@@ -52,7 +52,7 @@ export default function Cadastro({navigation}) {
         })
     }
     return (
-    <View style={style.container}>
+    <ScrollView style={style.container}>
         <Text style = {style.titulo}>  GymFEI</Text>
         <Text style = {style.subtitulo}> Cadastrar </Text>
      
@@ -78,11 +78,11 @@ export default function Cadastro({navigation}) {
       
 
       
-    </View>
+    </ScrollView>
   );
 }
 const style = StyleSheet.create({
-    container:  {flex: 1, justifyContent: 'center', backgroundColor: '#F5F7FA', paddingHorizontal: 20 },
+    container:  {flex: 1,backgroundColor: '#F5F7FA', paddingHorizontal: 20 },
     input: {height: 50, width: '100%',padding: 5,fontSize: 16,borderColor: 'black',borderWidth: 1,margin: 10, borderRadius: 10, paddingHorizontal: 15, marginLeft: -5},
     botao: {height:40, width: '100%',backgroundColor:'#4266f5', alignItems:'center', justifyContent:'center', marginTop:10, borderRadius: 10 },
     textoBotao: {color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
